@@ -9,7 +9,7 @@ export const experiences = [
     ongoing: true,
   },
   {
-    period: "2025 — 2026",
+    period: "2025 - 2026",
     title: "Pustakawan Muda 25/26",
     subtitle: "Member of IT & Public Relation Division",
     description:
@@ -27,7 +27,7 @@ export const experiences = [
     ongoing: false,
   },
   {
-    period: "2025 — 2026",
+    period: "2025 - 2026",
     title: "Sidang & Expo Propil Ganthana",
     subtitle: "SMAIT Ummul Quro Bogor",
     description:
@@ -36,7 +36,7 @@ export const experiences = [
     ongoing: false,
   },
   {
-    period: "2024 — 2026",
+    period: "2024 - 2026",
     title: "Coding Extracurricular",
     subtitle: "SMAIT Ummul Quro Bogor",
     description:
@@ -45,7 +45,7 @@ export const experiences = [
     ongoing: false,
   },
   {
-    period: "2024 — 2025",
+    period: "2024 - 2025",
     title: "OSIS 24/25 KAHLA Cabinet",
     subtitle: "Former Member of Language Division",
     description:

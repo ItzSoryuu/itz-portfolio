@@ -1,138 +1,253 @@
 import { grade } from "@/data/Grade";
-import { useState, useEffect } from "react";
-import { Clock } from "lucide-react";
-import { ScrollReveal } from "./ScrollReveal";
+import { useMemo, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+
+const getGradeToneClass = (score) => {
+  if (score >= 95) return "text-[var(--color-grade-high)]";
+  if (score >= 90) return "text-[var(--color-grade-good)]";
+  if (score >= 80) return "text-[var(--color-grade-mid)]";
+  return "text-[var(--color-grade-low)]";
+};
+
+const getGradeBarColor = (score) => {
+  if (score >= 95) return "bg-[var(--color-grade-high)]";
+  if (score >= 90) return "bg-[var(--color-grade-good)]";
+  if (score >= 80) return "bg-[var(--color-grade-mid)]";
+  return "bg-[var(--color-grade-low)]";
+};
 
 export const GradeSection = () => {
-	const [activeSemester, setActiveSemester] = useState(1);
-	const [animateBars, setAnimateBars] = useState(false);
+  const [activeSemester, setActiveSemester] = useState(grade[0]?.id ?? 1);
+  const [sortBy, setSortBy] = useState("default");
+  const tabRefs = useRef([]);
 
-	const currentSemester = grade.find((s) => s.id === activeSemester);
+  const currentSemester = grade.find((s) => s.id === activeSemester);
 
-	useEffect(() => {
-		setAnimateBars(false);
-		const timer = setTimeout(() => {
-			setAnimateBars(true);
-		}, 100);
-		return () => clearTimeout(timer);
-	}, [activeSemester]);
+  const displayedGrades = useMemo(() => {
+    const items = currentSemester?.grades ? [...currentSemester.grades] : [];
+    if (sortBy === "highest") {
+      items.sort((a, b) => b.grade - a.grade);
+    }
+    return items;
+  }, [currentSemester, sortBy]);
 
-	const getGradeColor = (grade) => {
-		if (grade >= 95) return "text-blue-400";
-		if (grade >= 90) return "text-green-400";
-		if (grade >= 80) return "text-yellow-400";
-		if (grade >= 70) return "text-orange-400";
-		return "text-red-400";
-	};
+  const average = useMemo(() => {
+    if (!currentSemester || !currentSemester.grades?.length) return null;
+    const sum = currentSemester.grades.reduce((acc, g) => acc + g.grade, 0);
+    return (sum / currentSemester.grades.length).toFixed(2);
+  }, [currentSemester]);
 
-	const getGradeBarWidth = (grade) => `${grade}%`;
+  const handleTabKeyDown = (e, index) => {
+    let nextIndex = null;
+    if (e.key === "ArrowRight") nextIndex = (index + 1) % grade.length;
+    if (e.key === "ArrowLeft")
+      nextIndex = (index - 1 + grade.length) % grade.length;
+    if (e.key === "Home") nextIndex = 0;
+    if (e.key === "End") nextIndex = grade.length - 1;
 
-	const average =
-		currentSemester && currentSemester.grades.length > 0
-			? (
-				currentSemester.grades.reduce((sum, g) => sum + g.grade, 0) /
-				currentSemester.grades.length
-			).toFixed(2)
-			: null;
+    if (nextIndex !== null) {
+      e.preventDefault();
+      setActiveSemester(grade[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
 
-	return (
-		<section id="grade" className="py-24 px-4 relative">
-			<div className="container mx-auto max-w-5xl">
-				{/* Section Header */}
-				<ScrollReveal variant="fade-in">
-					<h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-						Academic <span className="text-primary">Grades</span>
-					</h2>
-					<p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-						Academic grades from semester 1 to 5 during high school.
-					</p>
-				</ScrollReveal>
+  return (
+    <section
+      id="grade"
+      className="py-16 sm:py-20 lg:py-24 border-b border-border"
+    >
+      <div className="page-container">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p className="section-eyebrow mb-3">05 / Transcript</p>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.015em] leading-[1.15] text-foreground">
+              Academic grades
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-[54ch]">
+              Report card scores from Semester 1 through Semester 5. Select a
+              semester to inspect subject scores and the average.
+            </p>
+          </div>
 
-				{/* Semester Tabs */}
-				<ScrollReveal variant="slide-up" delay={100}>
-					<div className="flex flex-wrap justify-center gap-2 mb-10">
-						{grade.map((sem) => (
-							<button
-								key={sem.id}
-								onClick={() => setActiveSemester(sem.id)}
-								className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${activeSemester === sem.id
-										? "bg-primary text-primary-foreground shadow-[0_0_10px_rgba(139,92,246,0.5)]"
-										: "glass text-muted-foreground hover:text-foreground hover:border-primary/50"
-									}`}
-							>
-								{sem.label}
-							</button>
-						))}
-					</div>
-				</ScrollReveal>
+          <div className="flex items-center gap-2 self-start lg:self-auto">
+            <span className="font-mono text-xs text-muted-foreground">
+              Order:
+            </span>
+            <button
+              type="button"
+              onClick={() => setSortBy("default")}
+              aria-pressed={sortBy === "default"}
+              className={cn(
+                "min-h-11 px-3 rounded-md text-xs font-medium border transition-colors",
+                sortBy === "default"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Subject list
+            </button>
+            <button
+              type="button"
+              onClick={() => setSortBy("highest")}
+              aria-pressed={sortBy === "highest"}
+              className={cn(
+                "min-h-11 px-3 rounded-md text-xs font-medium border transition-colors",
+                sortBy === "highest"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground"
+              )}
+            >
+              Highest first
+            </button>
+          </div>
+        </div>
 
-				{/* Grade Content */}
-				<ScrollReveal variant="zoom-in" delay={200}>
-					<div key={activeSemester} className="animate-fade-in">
-						{currentSemester?.placeholder ? (
-							/* Semester 5 Placeholder */
-							<div className="glass rounded-2xl p-12 text-center border-primary/30">
-								<Clock className="h-12 w-12 text-primary mx-auto mb-4 animate-pulse" />
-								<h3 className="text-2xl font-bold mb-3">
-									<span className="text-primary">Coming Soon</span>
-								</h3>
-								<p className="text-muted-foreground max-w-md mx-auto">
-									Academic grades for semester 5 are not yet available. This
-									page will be updated once the results are out.
-								</p>
-							</div>
-						) : (
-							/* Grade Table */
-							<div className="glass rounded-2xl overflow-hidden border-primary/30 shadow-md">
-								{/* Average Header */}
-								{average && (
-									<div className="px-6 py-4 border-b border-primary/30 flex items-center justify-between bg-primary/5">
-										<span className="text-sm font-medium text-muted-foreground">
-											Average Score
-										</span>
-										<span className="text-2xl font-bold text-primary">
-											{average}
-										</span>
-									</div>
-								)}
+        {/* Underline semester tabs */}
+        <div
+          role="tablist"
+          aria-label="Academic semesters"
+          className="flex flex-wrap gap-1 border-b border-border mb-8"
+        >
+          {grade.map((sem, index) => {
+            const isSelected = activeSemester === sem.id;
+            return (
+              <button
+                key={sem.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
+                id={`semester-tab-${sem.id}`}
+                type="button"
+                role="tab"
+                aria-selected={isSelected}
+                aria-controls={`semester-panel-${sem.id}`}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setActiveSemester(sem.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
+                className={cn(
+                  "min-h-11 px-4 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap",
+                  isSelected
+                    ? "border-primary text-primary"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {sem.label}
+              </button>
+            );
+          })}
+        </div>
 
-								{/* Grades */}
-								<div className="divide-y divide-primary/10">
-									{currentSemester?.grades.map((item, index) => (
-										<div
-											key={item.subject}
-											className="px-6 py-3 flex items-center justify-between gap-4 hover:bg-primary/5 transition-colors duration-200"
-											style={{ animationDelay: `${index * 50}ms` }}
-										>
-											{/* Subject */}
-											<span className="w-40 sm:w-48 text-sm font-medium shrink-0">
-												{item.subject}
-											</span>
+        {/* Tab panel */}
+        <div
+          id={`semester-panel-${activeSemester}`}
+          role="tabpanel"
+          aria-labelledby={`semester-tab-${activeSemester}`}
+          className="rounded-sm border border-border bg-card overflow-hidden"
+        >
+          {!currentSemester || displayedGrades.length === 0 ? (
+            <div className="p-10 sm:p-12 text-center">
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                No scores published for this semester yet
+              </h3>
+              <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                Scores will appear here once the report card is released. Select
+                another semester tab above to view recorded grades.
+              </p>
+            </div>
+          ) : (
+            <>
+              <div className="px-5 sm:px-6 py-4 border-b border-border bg-secondary/50 flex flex-wrap items-baseline justify-between gap-4">
+                <div>
+                  <span className="font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground">
+                    {currentSemester.label} Average ({displayedGrades.length}{" "}
+                    subjects)
+                  </span>
+                </div>
+                <div className="font-mono text-2xl sm:text-3xl font-medium text-foreground tabular-nums">
+                  {average}
+                </div>
+              </div>
 
-											{/* Progress Bar */}
-											<div className="hidden md:block flex-1 h-2 rounded-full bg-border/50 overflow-hidden">
-												<div
-													className="h-full rounded-full bg-gradient-to-r from-primary/60 to-primary transition-all duration-700 ease-out"
-													style={{ width: animateBars ? getGradeBarWidth(item.grade) : "0%" }}
-												/>
-											</div>
+              <div className="grid grid-cols-1 lg:grid-cols-2 lg:divide-x divide-border">
+                <ul className="divide-y divide-border">
+                  {displayedGrades
+                    .slice(0, Math.ceil(displayedGrades.length / 2))
+                    .map((item) => (
+                      <li
+                        key={item.subject}
+                        className="px-5 sm:px-6 py-3.5 grid grid-cols-[1fr_4.5rem_2.5rem] sm:grid-cols-[1fr_6.5rem_2.75rem] gap-3 items-center"
+                      >
+                        <span className="text-sm font-medium text-foreground min-w-0">
+                          {item.subject}
+                        </span>
+                        <div
+                          className="h-1.5 rounded-full bg-secondary overflow-hidden"
+                          aria-hidden="true"
+                        >
+                          <div
+                            className={cn(
+                              "h-full rounded-full transition-[width] duration-300 ease-out",
+                              getGradeBarColor(item.grade)
+                            )}
+                            style={{ width: `${item.grade}%` }}
+                          />
+                        </div>
+                        <span
+                          className={cn(
+                            "text-right font-mono text-sm font-medium tabular-nums",
+                            getGradeToneClass(item.grade)
+                          )}
+                        >
+                          {item.grade}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
 
-											{/* Grade Number */}
-											<span
-												className={`w-10 text-right text-sm font-bold ${getGradeColor(
-													item.grade
-												)}`}
-											>
-												{item.grade}
-											</span>
-										</div>
-									))}
-								</div>
-							</div>
-						)}
-					</div>
-				</ScrollReveal>
-			</div>
-		</section>
-	);
+                <ul className="divide-y divide-border border-t lg:border-t-0 border-border">
+                  {displayedGrades
+                    .slice(Math.ceil(displayedGrades.length / 2))
+                    .map((item) => (
+                      <li
+                        key={item.subject}
+                        className="px-5 sm:px-6 py-3.5 grid grid-cols-[1fr_4.5rem_2.5rem] sm:grid-cols-[1fr_6.5rem_2.75rem] gap-3 items-center"
+                      >
+                        <span className="text-sm font-medium text-foreground min-w-0">
+                          {item.subject}
+                        </span>
+                        <div
+                          className="h-1.5 rounded-full bg-secondary overflow-hidden"
+                          aria-hidden="true"
+                        >
+                          <div
+                            className={cn(
+                              "h-full rounded-full transition-[width] duration-300 ease-out",
+                              getGradeBarColor(item.grade)
+                            )}
+                            style={{ width: `${item.grade}%` }}
+                          />
+                        </div>
+                        <span
+                          className={cn(
+                            "text-right font-mono text-sm font-medium tabular-nums",
+                            getGradeToneClass(item.grade)
+                          )}
+                        >
+                          {item.grade}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            </>
+          )}
+        </div>
+
+        <p className="mt-4 font-mono text-xs text-muted-foreground">
+          Scale note: blue 95+, green 90-94, ochre 80-89, red below 80.
+        </p>
+      </div>
+    </section>
+  );
 };

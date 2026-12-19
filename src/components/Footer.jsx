@@ -1,19 +1,51 @@
-import { ArrowUp } from "lucide-react";
-
 export const Footer = () => {
   return (
-    <footer className="py-10 px-4 bg-card/60 backdrop-blur-md relative border-t border-border/60 mt-12">
-      <div className="container mx-auto max-w-5xl flex flex-wrap justify-between items-center gap-4">
-        <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} Hanif Baihaqi Abdurrahman. All rights reserved.
-        </p>
-        <a
-          href="#hero"
-          className="p-2.5 rounded-full bg-primary/10 hover:bg-primary/20 text-primary transition-all duration-300 hover:scale-110 active:scale-95 shadow-xs border border-primary/20"
-          aria-label="Back to top"
+    <footer className="border-t border-border bg-secondary/35 py-10">
+      <div className="page-container flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <p className="font-display text-lg font-medium text-foreground">
+            itz<span className="text-primary">.</span>
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            &copy; {new Date().getFullYear()} Hanif Baihaqi Abdurrahman
+          </p>
+        </div>
+
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
         >
-          <ArrowUp size={18} />
-        </a>
+          <a
+            href="#about"
+            className="hover:text-foreground transition-colors min-h-11 inline-flex items-center"
+          >
+            About
+          </a>
+          <a
+            href="#works"
+            className="hover:text-foreground transition-colors min-h-11 inline-flex items-center"
+          >
+            Works
+          </a>
+          <a
+            href="#grade"
+            className="hover:text-foreground transition-colors min-h-11 inline-flex items-center"
+          >
+            Grades
+          </a>
+          <a
+            href="#contact"
+            className="hover:text-foreground transition-colors min-h-11 inline-flex items-center"
+          >
+            Contact
+          </a>
+          <a
+            href="#hero"
+            className="btn-secondary min-h-11 px-4"
+          >
+            Back to top
+          </a>
+        </nav>
       </div>
     </footer>
   );
