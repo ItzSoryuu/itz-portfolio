@@ -1,86 +1,59 @@
-import { ArrowRight, MapPin } from "lucide-react";
 import { plans } from "@/data/Plan";
-import { ScrollReveal } from "./ScrollReveal";
 
 export const PlanSection = () => {
   return (
-    <section id="plan" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-5xl">
-        <ScrollReveal variant="fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-            Academic <span className="text-primary">Plans</span>
+    <section
+      id="plan"
+      className="py-16 sm:py-20 lg:py-24 border-b border-border bg-secondary/45"
+    >
+      <div className="page-container">
+        <div className="max-w-2xl mb-12">
+          <p className="section-eyebrow mb-3">06 / Next Step</p>
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.015em] leading-[1.15] text-foreground mb-4">
+            Target universities
           </h2>
-
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            My higher education plans and target universities after graduating
-            from high school.
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Undergraduate Industrial Engineering programs I am preparing to
+            apply to after graduating from high school.
           </p>
-        </ScrollReveal>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {plans.map((plan, idx) => {
-            const Icon = plan.icon;
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
+          {plans.map((plan) => (
+            <article
+              key={plan.id}
+              className="border-t-2 border-foreground/80 pt-6 flex flex-col h-full"
+            >
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <span className="font-mono text-xs text-muted-foreground tabular-nums">
+                  {plan.code}
+                </span>
+                <span className="font-mono text-xs font-medium text-primary">
+                  {plan.pathway}
+                </span>
+              </div>
 
-            return (
-              <ScrollReveal
-                key={plan.id}
-                variant="slide-up"
-                delay={idx * 150}
-                className="h-full"
+              <h3 className="font-display text-2xl font-medium text-foreground leading-snug mb-1">
+                {plan.university}
+              </h3>
+              <p className="text-sm font-medium text-muted-foreground mb-4">
+                {plan.major} &middot; {plan.faculty}
+              </p>
+
+              <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">
+                {plan.description}
+              </p>
+
+              <a
+                href={plan.more}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="editorial-link text-sm min-h-11 inline-flex items-center self-start"
               >
-                <div
-                  className={`group glass rounded-2xl border-primary/30 hover:border-primary/50 p-6 card-hover relative overflow-hidden h-full flex flex-col justify-between`}
-                >
-                  {/* Content */}
-                  <div className="relative z-10">
-                    <div
-                      className={`p-3 rounded-full bg-primary/10 w-fit mb-4`}
-                    >
-                      <Icon className={`h-7 w-7 text-primary`} />
-                    </div>
-
-                    <h3 className="text-lg font-semibold mb-1">
-                      <span className="text-primary">{plan.university}</span>
-                    </h3>
-
-                    <div className="flex items-center gap-1 text-sm text-muted-foreground mb-3">
-                      <MapPin size={14} />
-                      <span>{plan.faculty}</span>
-                    </div>
-
-                    <h4 className="text-xl font-bold mb-3 text-foreground">
-                      {plan.major}
-                    </h4>
-
-                    <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                      {plan.description}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 mb-5">
-                      {plan.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="px-3 py-1 text-xs font-medium rounded-full bg-background/50 border border-border text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="relative z-10 mt-auto pt-2">
-                    <a
-                      href={plan.more}
-                      target="_blank"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                    >
-                      Learn More <ArrowRight size={14} />
-                    </a>
-                  </div>
-                </div>
-              </ScrollReveal>
-            );
-          })}
+                {plan.linkLabel}
+              </a>
+            </article>
+          ))}
         </div>
       </div>
     </section>

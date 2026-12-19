@@ -1,8 +1,4 @@
-import { useState } from "react";
-
 import { Navbar } from "../components/Navbar";
-import { StarBackground } from "@/components/StarBackground";
-import { GlowBlobs } from "@/components/GlowBlobs";
 import { HeroSection } from "../components/HeroSection";
 import { AboutSection } from "../components/AboutSection";
 import { ExperienceSection } from "../components/ExperienceSection";
@@ -12,35 +8,31 @@ import { GradeSection } from "../components/GradeSection";
 import { PlanSection } from "../components/PlanSection";
 import { ContactSection } from "../components/ContactSection";
 import { Footer } from "../components/Footer";
-import { Intro } from "../components/Intro";
 
 export const Home = () => {
-  const [showIntro, setShowIntro] = useState(true);
-
   return (
-    <>
-      {showIntro ? (
-        <Intro onFinish={() => setShowIntro(false)} />
-      ) : (
-        <div className="min-h-screen text-foreground overflow-x-hidden">
-          <StarBackground />
-          <GlowBlobs />
-          <Navbar />
+    <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-primary focus:text-primary-foreground focus:font-medium"
+      >
+        Skip to main content
+      </a>
 
-          <main>
-            <HeroSection />
-            <AboutSection />
-            <ExperienceSection />
-            <WorksSection />
-            <AchievementSection />
-            <GradeSection />
-            <PlanSection />
-            <ContactSection />
-          </main>
+      <Navbar />
 
-          <Footer />
-        </div>
-      )}
-    </>
+      <main id="main-content">
+        <HeroSection />
+        <AboutSection />
+        <ExperienceSection />
+        <WorksSection />
+        <AchievementSection />
+        <GradeSection />
+        <PlanSection />
+        <ContactSection />
+      </main>
+
+      <Footer />
+    </div>
   );
 };

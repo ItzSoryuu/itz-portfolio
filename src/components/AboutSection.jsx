@@ -1,97 +1,80 @@
-import { Briefcase, Code, User } from "lucide-react";
-import { ScrollReveal } from "./ScrollReveal";
+const focusAreas = [
+  {
+    index: "01",
+    title: "Web Development",
+    description:
+      "Building responsive websites and full-stack applications with React, Next.js, and Tailwind CSS.",
+  },
+  {
+    index: "02",
+    title: "Collaboration",
+    description:
+      "Contributing directly inside student organizations and event teams to ship shared programs.",
+  },
+  {
+    index: "03",
+    title: "Project Management",
+    description:
+      "Coordinating tasks, timelines, and documentation from initial concept through delivery.",
+  },
+];
 
 export const AboutSection = () => {
   return (
-    <section id="about" className="py-24 px-4 relative">
-      {" "}
-      <div className="container mx-auto max-w-5xl">
-        <ScrollReveal variant="fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center">
-            Who<span className="text-primary"> Am I?</span>
-          </h2>
-        </ScrollReveal>
+    <section
+      id="about"
+      className="py-16 sm:py-20 lg:py-24 border-b border-border"
+    >
+      <div className="page-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-7">
+            <p className="section-eyebrow mb-3">01 / About</p>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.015em] leading-[1.15] text-foreground mb-6">
+              Balancing academic rigor with hands-on building
+            </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <ScrollReveal variant="slide-right" delay={100}>
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold">
-                Passionate Web Developer & Tech Creator
-              </h3>
-
-              <p className="text-muted-foreground">
-                I am a 12th-grade student at SMAIT Ummul Quro Bogor with a strong interest in STEM (Science,
-                Technology, Engineering, and Mathematics). Throughout my high school years, I have strived to
-                balance academic achievement with active participation in organizational activities.
+            <div className="space-y-4 text-base text-muted-foreground leading-[1.7] max-w-[64ch]">
+              <p>
+                I am a 12th-grade student at SMAIT Ummul Quro Bogor with a
+                strong interest in STEM (Science, Technology, Engineering, and
+                Mathematics). Throughout high school, I have worked to balance
+                academic performance with active participation in school
+                organizations.
               </p>
-
-              <p className="text-muted-foreground">
-                My vision is to study STEM disciplines, which are currently among the most rapidly developing
-                fields for the future. I am deeply committed to pursuing further education in technology or
-                industrial sectors. Therefore, I aspire to continue my studies at the Universitas Indonesia or Institut Teknologi Bandung.
+              <p>
+                I intend to study Industrial Engineering to work at the
+                intersection of technology, operations, and industrial systems,
+                with target universities including Universitas Indonesia,
+                Institut Teknologi Bandung, and Institut Teknologi Sepuluh
+                Nopember.
               </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
-                <a href="#contact" className="cosmic-button w-fit flex items-center gap-2">
-                  {" "}
-                  Contact Me
-                </a>
-              </div>
             </div>
-          </ScrollReveal>
+          </div>
 
-          <div className="grid grid-cols-1 gap-6">
-            <ScrollReveal variant="slide-left" delay={150}>
-              <div className="glass rounded-2xl p-6 card-hover border-primary/30 hover:border-primary/50">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-primary/10">
-                    <Code className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="text-left">
-                    <h4 className="font-semibold text-lg"> Web Development</h4>
-                    <p className="text-muted-foreground">
-                      Creating responsive websites and web applications with
-                      modern frameworks.
-                    </p>
+          <div className="lg:col-span-5 lg:pt-8">
+            <p className="font-mono text-xs uppercase tracking-[0.06em] text-muted-foreground mb-4">
+              Core Areas
+            </p>
+            <dl className="divide-y divide-border border-t border-b border-border">
+              {focusAreas.map((area) => (
+                <div
+                  key={area.index}
+                  className="py-5 grid grid-cols-[2.25rem_1fr] gap-3 items-baseline"
+                >
+                  <span className="font-mono text-xs text-primary tabular-nums">
+                    {area.index}
+                  </span>
+                  <div>
+                    <dt className="text-base font-semibold text-foreground">
+                      {area.title}
+                    </dt>
+                    <dd className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                      {area.description}
+                    </dd>
                   </div>
                 </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal variant="slide-left" delay={300}>
-              <div className="glass rounded-2xl p-6 card-hover border-primary/30 hover:border-primary/50">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-primary/10">
-                    <User className="h-6 w-6 text-primary" />
-                  </div>
-                  <div className="text-left">
-                    <h4 className="font-semibold text-lg">Collaboration</h4>
-                    <p className="text-muted-foreground">
-                      Participate and contribute directly to the organization
-                      to achieve the shared vision.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal variant="slide-left" delay={450}>
-              <div className="glass rounded-2xl p-6 card-hover border-primary/30 hover:border-primary/50">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-primary/10">
-                    <Briefcase className="h-6 w-6 text-primary" />
-                  </div>
-
-                  <div className="text-left">
-                    <h4 className="font-semibold text-lg">Project Management</h4>
-                    <p className="text-muted-foreground">
-                      Leading projects from conception to completion with agile
-                      methodologies.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
+              ))}
+            </dl>
           </div>
         </div>
       </div>

@@ -1,61 +1,51 @@
-import { Medal, Award, User, Trophy } from "lucide-react";
 import { achievement } from "@/data/Achievement";
-import { ScrollReveal } from "./ScrollReveal";
 
-const categoryIcons = {
-  medalist: Medal,
-  award: Award,
-  participant: User,
-  champion: Trophy,
+const categoryLabels = {
+  champion: "Champion",
+  medalist: "Medalist",
+  award: "Award",
+  participant: "Participant",
 };
 
 export const AchievementSection = () => {
   return (
-    <section id="achievement" className="py-24 px-4 relative">
-      {" "}
-      <div className="container mx-auto max-w-5xl">
-        <ScrollReveal variant="fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-            Wall of<span className="text-primary"> Fame</span>
-          </h2>
-          <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Several achievements attained during high school.
-          </p>
-        </ScrollReveal>
+    <section
+      id="achievement"
+      className="py-16 sm:py-20 lg:py-24 border-b border-border bg-secondary/45"
+    >
+      <div className="page-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-4">
+            <p className="section-eyebrow mb-3">04 / Honors</p>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.015em] leading-[1.15] text-foreground mb-4">
+              Achievements and recognition
+            </h2>
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-[36ch]">
+              Competitions, academic distinctions, and school programs attained
+              during high school.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {achievement.map((item, index) => {
-            const Icon = categoryIcons[item.category];
-
-            return (
-              <ScrollReveal
-                key={index}
-                variant="zoom-in"
-                delay={index * 100}
-                className="h-full"
+          <ul className="lg:col-span-8 border-t border-border divide-y divide-border">
+            {achievement.map((item) => (
+              <li
+                key={item.name}
+                className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline"
               >
-                <div
-                  className="glass rounded-2xl border-primary/30 hover:border-primary/50 p-6 card-hover h-full"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-full bg-primary/10 shrink-0">
-                      <Icon className="h-6 w-6 text-primary" />
-                    </div>
-
-                    <div>
-                      <h3 className="text-lg font-semibold">
-                        {item.name}
-                      </h3>
-
-                      <p className="text-muted-foreground text-sm mt-1">
-                        {item.description}
-                      </p>
-                    </div>
-                  </div>
+                <span className="sm:col-span-3 font-mono text-xs uppercase tracking-[0.05em] text-muted-foreground">
+                  {categoryLabels[item.category] || item.category}
+                </span>
+                <div className="sm:col-span-9">
+                  <h3 className="text-base sm:text-lg font-semibold text-foreground">
+                    {item.name}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-              </ScrollReveal>
-            );
-          })}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
