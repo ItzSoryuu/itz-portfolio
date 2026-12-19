@@ -48,7 +48,7 @@ export const WorksSection = () => {
             <div className="lg:col-span-7 overflow-hidden rounded-sm border border-border bg-card">
               <img
                 src={featured.image}
-                alt={`${featured.title} preview`}
+                alt={`Interface and architectural mockup screenshot of ${featured.title}`}
                 width={featuredSize.width}
                 height={featuredSize.height}
                 loading="lazy"
@@ -114,7 +114,7 @@ export const WorksSection = () => {
                 <div className="overflow-hidden rounded-sm border border-border bg-card mb-5">
                   <img
                     src={project.image}
-                    alt={`${project.title} preview`}
+                    alt={`Interface and architectural mockup screenshot of ${project.title}`}
                     width={dims.width}
                     height={dims.height}
                     loading="lazy"
