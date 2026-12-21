@@ -34,15 +34,21 @@ export const Navbar = () => {
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = "hidden";
-      closeButtonRef.current?.focus();
+      closeButtonRef.current?.focus({ preventScroll: true });
     } else {
       document.body.style.overflow = "";
     }
 
     const handleKeyDown = (e) => {
       if (e.key === "Escape" && isMenuOpen) {
+        const currentScrollY = window.scrollY;
         setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
+        menuButtonRef.current?.focus({ preventScroll: true });
+        requestAnimationFrame(() => {
+          if (window.scrollY !== currentScrollY) {
+            window.scrollTo(0, currentScrollY);
+          }
+        });
       }
     };
 
@@ -83,8 +89,14 @@ export const Navbar = () => {
   }, []);
 
   const closeMenu = () => {
+    const currentScrollY = window.scrollY;
     setIsMenuOpen(false);
-    menuButtonRef.current?.focus();
+    menuButtonRef.current?.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
+      if (window.scrollY !== currentScrollY) {
+        window.scrollTo(0, currentScrollY);
+      }
+    });
   };
 
   return (
