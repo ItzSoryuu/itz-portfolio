@@ -6,7 +6,7 @@ export const experiences = [
     description:
       "Serving as a Murabbi (mentor) for the BPI Level 7 program, guiding and supporting students in their religious growth.",
     tags: ["BPI Level 7", "Murabbi", "Mentorship"],
-    ongoing: true,
+    ongoing: false,
   },
   {
     period: "2025 — 2026",
